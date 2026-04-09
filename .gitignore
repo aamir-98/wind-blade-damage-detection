@@ -1,0 +1,29 @@
+# Ignore virtual environments
+.venv/
+env/
+__pycache__/
+
+# Ignore Python bytecode files
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore logs, backups, and temporary files
+*.log
+*.bak
+*.tmp
+
+# Ignore system files
+.DS_Store
+Thumbs.db
+
+# Ignore machine learning models and checkpoints
+*.h5
+*.pt
+
+# Ignore Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Ignore specific folders
+outputs/
+data/

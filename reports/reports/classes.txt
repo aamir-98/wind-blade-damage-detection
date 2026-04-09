@@ -1,0 +1,5 @@
+crack_structural_damage
+erosion
+chipping
+lightning_visible_damage
+surface_anomaly
