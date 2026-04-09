@@ -1,19 +1,34 @@
 from ultralytics import YOLO
-import torch
 
-print("CUDA available:", torch.cuda.is_available())
-if torch.cuda.is_available():
-    print("GPU:", torch.cuda.get_device_name(0))
-else:
-    print("Training will run on CPU.")
+def train_yolo_model(dataset_dir: str, epochs: int = 50, batch_size: int = 16, img_size: int = 640):
+    """
+    Function to train a YOLOv8 model on the prepared dataset.
 
-model = YOLO("yolov8n.pt")
+    Args:
+        dataset_dir (str): The directory containing the dataset in YOLO format.
+        epochs (int): Number of training epochs (default 50).
+        batch_size (int): Batch size for training (default 16).
+        img_size (int): Image size used for training (default 640).
 
-model.train(
-    data=r"C:\Users\A\Desktop\wind_blade_damage_project\data\yolo_dataset\dataset.yaml",
-    epochs=50,
-    imgsz=640,
-    batch=8,
-    project=r"C:\Users\A\Desktop\wind_blade_damage_project\outputs",
-    name="yolo_baseline_v1"
-)
+    Returns:
+        None
+    """
+    try:
+        # Load the YOLO model
+        model = YOLO("yolov8n.yaml")  # You can load a custom model if needed
+        
+        # Train the model
+        print(f"Training YOLO model on dataset: {dataset_dir}")
+        model.train(data=dataset_dir, epochs=epochs, batch_size=batch_size, imgsz=img_size)
+        print("Training complete.")
+        
+        # Save the trained model
+        model.save("yolov8_trained.pt")
+        print("Model saved to 'yolov8_trained.pt'")
+    
+    except Exception as e:
+        print(f"Error during training: {e}")
+        raise
+
+if __name__ == "__main__":
+    train_yolo_model("path/to/yolo_dataset")
